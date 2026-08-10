@@ -118,3 +118,10 @@ To build a reliable system, each layer handles specific checks based on its stre
 - **Background Jobs (Async Layer)**:
   - *Hold Expiration*: Regular cron or queue workers check `pending_payment` bookings where `expires_at`'s less, than the current time and change their status to `cancelled` to free up resources.
   - *Notifications*: Sends payment receipts or confirmation emails to parents and updates teacher calendars in the background without affecting the speed of the HTTP response.
+
+
+  For my video : 
+
+  https://drive.google.com/file/d/1n87nXeRbF_bEveknY5QKba1SrHmTWUYs/view?usp=sharing
+
+  Noted : used Use headphones to watch it. 
