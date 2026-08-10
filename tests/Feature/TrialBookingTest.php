@@ -20,25 +20,19 @@ class TrialBookingTest extends TestCase
 
     public function test_can_initiate_trial_booking(): void
     {
-        // Creates a fake student record linked to a fake parent user
-        $student = Student::factory()->create(); 
+        $student = Student::factory()->create();
         
-        // Creates a fake trial class record with capacity set to 4
         $trialClass = TrialClass::factory()->create(['capacity' => 4]); 
 
-        // Sends a POST request to create a new trial booking
         $response = $this->postJson('/api/trial-bookings', [
             'student_id' => $student->id,
             'trial_class_id' => $trialClass->id,
         ]);
 
-        // Asserts the HTTP status code returned is 201 Created
-        $response->assertStatus(201); 
+        $response->assertStatus(201);
         
-        // Asserts the response JSON structure contains pending_payment status
         $response->assertJsonPath('booking.status', 'pending_payment'); 
         
-        // Asserts the database contains a matching booking entry with pending_payment status
         $this->assertDatabaseHas('bookings', [
             'student_id' => $student->id,
             'trial_class_id' => $trialClass->id,
