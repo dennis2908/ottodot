@@ -1,4 +1,25 @@
-Here is a streamlined, humanized section for your `README.md`:
+## 🗄 How to install
+
+This application is using Laravel 10 and MYSQL 8.0
+
+Install Laravel 10 dan MYSQL 8.0
+
+Download the application via github
+
+Install Composer
+
+-- On the main directory run cmd and type:
+
+   -> composer install (and type enter)
+
+   -> php artisan key:generate (and type enter)
+
+   -> php artisan optimize:clear (and type enter)
+
+   -> php artisan migrate --seed (and type enter)
+
+   -> php artisan test (and type enter)
+ 
 
 ```markdown
 ## 🗄 Data Model & Schema
